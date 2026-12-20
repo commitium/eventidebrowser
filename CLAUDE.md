@@ -9,21 +9,23 @@ Read this first in every session. Keep it current: update **Progress** and
   October 2026 and now being rebuilt from scratch with a better architecture.
 - **Name:** always "Eventide" or "Eventide Browser". The project was called
   *Solos Browser* until 2026-12-20, when the owner renamed all branding to
-  Eventide. Don't reintroduce "Solos" anywhere (the local folder is still
-  named `Solos Browser`; that is only a directory name).
+  Eventide. Don't reintroduce "Solos" anywhere. The local folder is
+  `~/Desktop/Development/Sololabs/Eventide Browser`.
 - A Chromium fork: Blink, V8, C++, native Chromium Views.
   **Never** Electron, CEF, QtWebEngine or any other framework without the
   owner's explicit approval.
 - **Publisher / company line:** Sololabs (BRANDING `COMPANY_*`, copyright,
   package vendor, AppStream developer). App ID: `com.sololabs.Eventide`.
-- Visual identity: the owner's logo (`branding/logo/eventide.svg`): a navy
-  to black disc split into three segments by white gaps, around a white ring
-  and a blue core. The SVG is a vector reconstruction of
-  `branding/logo/eventide-reference.png` (the owner's original; within 1 px).
-  Vertical tabs by default, minimal toolbar, custom new tab page. Tagline:
-  **"Chromium inside."**
-- Logo colours: night `#1F208B` to `#000000`, core `#3D6AFE` to `#254099`,
-  white `#FFFFFF`.
+- Visual identity: the **tide logo** (`branding/logo/eventide.svg`): a ringed
+  blue sun setting into the tide on a navy-to-black disc, with a white wave
+  line and a fainter blue tide line. Vertical tabs by default, minimal
+  toolbar, custom new tab page. Tagline: **"Chromium inside."**
+- Logo colours: night `#1F208B` to `#000000`, sun `#3D6AFE` to `#254099`,
+  sea `#0B0C3A` to `#000000`, ring and wave `#FFFFFF`, tide line `#7E9BFF`.
+- Retired logo: `eventide-wheel.svg` (+ `eventide-wheel-reference.png`), the
+  owner's first design, a three-segment wheel. It was retired because it
+  closely followed the Chromium logo (see D10). Don't use it or derive new
+  marks from it.
 - UI palette from the original spec: charcoal `#1E1C21`, plum `#3B1F3A` /
   `#4A2347`, muted pink `#D99AB6`. **Open question:** the new logo is navy and
   blue, so ask the owner whether the UI palette should follow the logo before
@@ -58,7 +60,7 @@ EVENTIDE_VERSION         Eventide product version
 config/args/          GN args: common.gn + release.gn / debug.gn profiles
 config/fedora-packages.txt
 patches/series        ordered patch list; patches/<area>/<name>.patch
-branding/logo/        eventide.svg: source of all icons
+branding/logo/        eventide.svg (tide logo): source of all icons
 tools/branding.py     generated branding overlay (BRANDING, strings, icons)
 tools/package.py      Linux dist: payload staging, installer build, .tar.xz
 installer/linux/      graphical installer (GTK 3, C++, meson)
@@ -116,10 +118,13 @@ in this repo: `depot_tools/`, `chromium/src/` (branch `eventide`, baseline tag
   (`use_sysroot=true`) give builds that don't depend on Fedora's compilers.
 - **D9 License.** Eventide code and patches are © Sololabs, BSD-3-Clause,
   matching Chromium. The owner may change this.
-- **D10 Logo and trademarks.** The logo's three-segment wheel closely follows
-  the Chromium logo's construction. Chromium's name and logo are Google
-  trademarks. Get the logo reviewed (or made more distinct) before any public
-  release.
+- **D10 Logo and trademarks.** The first logo (three-segment wheel) closely
+  followed the Chromium logo, a Google trademark, in the same product
+  category. On 2026-12-20 the owner replaced it with the tide logo, which
+  keeps the palette but not the wheel construction. Rule: Eventide marks must
+  not resemble Chromium's or Chrome's logos. "Chromium inside" is fine as a
+  factual statement, but never imply that Google endorses Eventide. Consider a
+  trademark-attorney check before a commercial launch.
 - **D11 Our own Linux installer and packaging**, not Chromium's
   `chrome/installer/linux` targets. `./eventide package` builds
   `eventide-browser-<ver>-linux-x64.tar.xz`, which contains a graphical
@@ -172,7 +177,7 @@ exclusive features.
   `./eventide`, patch system, branding, docs; patch workflow tested on a mock
   tree. Found the VS Code terminal is Flatpak-sandboxed (no `gh`, `rpm`,
   `magick`; no host access), so GitHub setup, sync and builds run from a host
-  terminal. GitHub repo: `eventide-browser` (private), created with `gh`.
+  terminal.
 - 2026-12-20: Renamed all branding from Solos to Eventide (product name, CLI
   `./eventide`, `EVENTIDE_*` variables, `Eventide-Patch` trailer, profile
   folder `eventide-browser`, logo file) before any checkout or push existed.
@@ -182,4 +187,8 @@ exclusive features.
   Built the graphical installer to match the owner's Solos installer design,
   in the logo's colours; packaging tested end to end on a mock build
   (install, upgrade, system root, uninstall). Folder renamed to
-  `Eventide Browser`. Pushed to github.com/commitium/eventidebrowser.
+  `Eventide Browser`. Owner created github.com/commitium/eventidebrowser
+  (remote `origin`); pushing must happen from a host terminal (the sandbox has
+  no GitHub credentials).
+- 2026-12-20: Replaced the wheel logo with the tide logo to avoid Chromium
+  trademark confusion (D10); installer and icons regenerated from it.

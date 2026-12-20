@@ -1,28 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Eventide Browser logo. Vector reconstruction of the owner's "Frame 3.png"
-     (1094x1094). Source of truth for every rendered icon; edit here only. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1094 1094" width="1094" height="1094">
+<!-- Eventide Browser logo: a ringed blue sun setting into the tide.
+     Source of truth for every rendered icon; edit here only.
+     (eventide-wheel.svg is the retired first logo, kept for reference.) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <linearGradient id="night" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1084">
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#1F208B"/>
       <stop offset="1" stop-color="#000000"/>
     </linearGradient>
-    <linearGradient id="glow" gradientUnits="userSpaceOnUse" x1="0" y1="286" x2="0" y2="746">
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#3D6AFE"/>
       <stop offset="1" stop-color="#254099"/>
     </linearGradient>
-    <clipPath id="disc"><circle cx="546.5" cy="546.5" r="547"/></clipPath>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B0C3A"/>
+      <stop offset="1" stop-color="#000000"/>
+    </linearGradient>
+    <clipPath id="disc"><circle cx="256" cy="256" r="256"/></clipPath>
   </defs>
-  <!-- outer disc: round top, bottom edge slightly raised -->
-  <path fill="url(#night)" d="M-0.5,546.5 A547,547 0 0 1 1093.5,546.5 L1093.23,546.5 A546.8,546.8 0 0 1 -0.23,546.5 Z"/>
-  <!-- white ring around the core -->
-  <circle cx="544" cy="516.1" r="285.5" fill="#FFFFFF"/>
-  <!-- core -->
-  <circle cx="544" cy="516.1" r="230.2" fill="url(#glow)"/>
-  <!-- the three gaps between segments -->
-  <g fill="#FFFFFF" clip-path="url(#disc)">
-    <polygon points="560,230.8 1120,226.9 1120,282.5 560,285.2"/>
-    <polygon points="-14,140 51.5,140 360.8,655.4 299.1,655.4"/>
-    <polygon points="762.4,588.8 802.2,628.8 516.1,1120 452.9,1120"/>
+  <g clip-path="url(#disc)">
+    <rect width="512" height="512" fill="url(#night)"/>
+    <!-- setting core with its white ring -->
+    <circle cx="256" cy="292" r="134" fill="#FFFFFF"/>
+    <circle cx="256" cy="292" r="108" fill="url(#glow)"/>
+    <!-- the sea covers the lower part of the core -->
+    <path fill="url(#sea)"
+          d="M-20,344 C60,318 140,318 220,344 S380,370 460,344 S540,318 560,344 L560,540 L-20,540 Z"/>
+    <!-- tide lines -->
+    <path fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"
+          d="M-20,344 C60,318 140,318 220,344 S380,370 460,344 S540,318 560,344"/>
+    <path fill="none" stroke="#7E9BFF" stroke-opacity="0.7" stroke-width="10" stroke-linecap="round"
+          d="M70,416 C130,400 190,400 250,416 S370,432 430,416"/>
   </g>
 </svg>
