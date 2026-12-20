@@ -1,0 +1,9 @@
+# Chromium checkout and build output live in $EVENTIDE_WORKDIR, never here.
+/chromium/
+/out/
+/depot_tools/
+__pycache__/
+*.pyc
+*.orig
+*.rej
+.vscode/

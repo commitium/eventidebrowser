@@ -1,0 +1,25 @@
+# Shared GN arguments for every Eventide build profile.
+# `./eventide gen` writes this file followed by the chosen profile into args.gn.
+
+# Eventide is not Google Chrome: no Google branding, no official Google API keys.
+is_chrome_branded = false
+use_official_google_api_keys = false
+
+# Use Chromium's own clang, libc++ and Debian sysroot for reproducible builds
+# independent of the host distribution.
+is_clang = true
+use_sysroot = true
+
+# Linux desktop integration (X11 and Wayland via Ozone are upstream defaults).
+use_pulseaudio = true
+
+# Media compatibility (H.264/AAC). Patent-encumbered codecs: review licensing
+# before distributing binaries publicly. See CLAUDE.md, decision D6.
+proprietary_codecs = true
+ffmpeg_branding = "Chrome"
+
+# Widevine needs a Google-signed CDM; not available to independent forks.
+enable_widevine = false
+
+# PGO profiles are not fetched (see .gclient custom_vars).
+chrome_pgo_phase = 0
