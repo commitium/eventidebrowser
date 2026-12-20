@@ -26,10 +26,15 @@ Read this first in every session. Keep it current: update **Progress** and
   owner's first design, a three-segment wheel. It was retired because it
   closely followed the Chromium logo (see D10). Don't use it or derive new
   marks from it.
-- UI palette from the original spec: charcoal `#1E1C21`, plum `#3B1F3A` /
-  `#4A2347`, muted pink `#D99AB6`. **Open question:** the new logo is navy and
-  blue, so ask the owner whether the UI palette should follow the logo before
-  building the theme.
+- **UI palette follows the logo** (owner decision 2026-12-20; this replaces
+  the original spec's plum/charcoal/muted-pink). The installer
+  (`installer/linux/data/style.css`) is the reference implementation:
+  - surfaces: window `#141418`, side panels `#0D0D11`, raised `#1B1B20`,
+    borders `#2C2C34`
+  - text: primary `#E9E9EE`, secondary `#9A9AA6`, muted `#8A8A96`
+  - accent: buttons `#4F74FF` (hover `#6585FF`), selection, focus and
+    progress `#5B7CFF`, highlight text `#7E9BFF`, selected tint `#161B36`
+  - brand: night `#1F208B`, sun `#3D6AFE`
 - Philosophy: performance first; minimal UI; native integration; privacy
   without breaking sites; no unnecessary background services; no mandatory
   accounts or AI subscriptions.
@@ -190,5 +195,8 @@ exclusive features.
   `Eventide Browser`. Owner created github.com/commitium/eventidebrowser
   (remote `origin`); pushing must happen from a host terminal (the sandbox has
   no GitHub credentials).
+- 2026-12-20: UI palette set to follow the logo (navy/blue accents on
+  charcoal). Fixed `./eventide bootstrap` so depot_tools' first-run setup
+  isn't blocked by DEPOT_TOOLS_UPDATE=0 (tested in the sandbox).
 - 2026-12-20: Replaced the wheel logo with the tide logo to avoid Chromium
   trademark confusion (D10); installer and icons regenerated from it.

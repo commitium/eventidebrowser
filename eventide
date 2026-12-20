@@ -76,10 +76,11 @@ def env() -> dict[str, str]:
 
 
 def run(cmd: list[str], cwd: Path | None = None, check: bool = True,
-        capture: bool = False) -> subprocess.CompletedProcess:
+        capture: bool = False,
+        extra_env: dict[str, str] | None = None) -> subprocess.CompletedProcess:
     print(f"  $ {' '.join(str(c) for c in cmd)}", flush=True)
-    return subprocess.run(cmd, cwd=cwd, env=env(), check=check, text=True,
-                          capture_output=capture)
+    return subprocess.run(cmd, cwd=cwd, env={**env(), **(extra_env or {})},
+                          check=check, text=True, capture_output=capture)
 
 
 def git(*args: str, cwd: Path = SRC, check: bool = True,
@@ -165,8 +166,10 @@ def cmd_bootstrap(_: argparse.Namespace) -> None:
         run(["git", "-C", str(DEPOT_TOOLS), "pull", "--ff-only"])
     else:
         run(["git", "clone", "--depth=1", DEPOT_TOOLS_URL, str(DEPOT_TOOLS)])
-    # First run of gclient installs the CIPD-managed Python and tooling.
-    run([str(DEPOT_TOOLS / "gclient"), "--version"], cwd=WORKDIR)
+    # The first gclient run installs depot_tools' own Python and tools. That
+    # step is part of the self-update, so allow updating just for this call.
+    run([str(DEPOT_TOOLS / "gclient"), "--version"], cwd=WORKDIR,
+        extra_env={"DEPOT_TOOLS_UPDATE": "1"})
     info("depot_tools ready.")
 
 
