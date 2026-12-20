@@ -6,11 +6,11 @@
 <p align="center"><em>Chromium inside.</em></p>
 
 Eventide is a lightweight, fast, visually distinctive desktop web browser built on
-Chromium (Blink + V8) with native Chromium Views. It has a minimal interface
-in dark plum and charcoal with muted pink accents, and vertical tabs by default.
+Chromium (Blink + V8) with native Chromium Views, made by Sololabs. It has a
+minimal interface with vertical tabs by default.
 It needs no account and runs no unnecessary background services.
 
-> **Status:** 0.1.0 "Sunrise" is in progress. It sets up the build system,
+> **Status:** 0.1.0 "Dusk" is in progress. It sets up the build system,
 > patch series and branding, then produces a working, secure executable.
 > Eventide-exclusive features come after that.
 
@@ -37,9 +37,14 @@ manager) · Themes · Split View · Compact Mode.
 ./eventide run
 ```
 
+`./eventide package` then builds a Linux `.tar.xz` containing the graphical
+installer:
+
+<p align="center"><img src="docs/images/installer.png" width="640" alt="Eventide installer"></p>
+
 See [docs/BUILDING.md](docs/BUILDING.md) and [docs/PATCHES.md](docs/PATCHES.md).
 
 ## License
 
-Eventide's own code and patches are BSD-3-Clause (see [LICENSE](LICENSE)).
+Eventide's own code and patches are © Sololabs, BSD-3-Clause (see [LICENSE](LICENSE)).
 Chromium is © The Chromium Authors under its own licenses.

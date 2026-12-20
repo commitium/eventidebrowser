@@ -1,0 +1,23 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Eventide Browser
+GenericName=Web Browser
+Comment=Fast, minimal web browser. Chromium inside.
+Exec=@LAUNCHER@ %U
+Icon=com.sololabs.Eventide
+Terminal=false
+StartupNotify=true
+StartupWMClass=com.sololabs.Eventide
+Categories=Network;WebBrowser;
+Keywords=web;browser;internet;eventide;chromium;
+MimeType=application/pdf;application/xhtml+xml;image/gif;image/jpeg;image/png;image/webp;image/svg+xml;text/html;text/xml;x-scheme-handler/http;x-scheme-handler/https;
+Actions=new-window;new-private-window;
+
+[Desktop Action new-window]
+Name=New Window
+Exec=@LAUNCHER@
+
+[Desktop Action new-private-window]
+Name=New Private Window
+Exec=@LAUNCHER@ --incognito

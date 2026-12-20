@@ -15,7 +15,7 @@ from pathlib import Path
 
 PRODUCT = "Eventide"
 PRODUCT_FULL = "Eventide Browser"
-COMPANY = "Eventide Browser Authors"
+COMPANY = "Sololabs"
 
 # chrome/app/theme/chromium/BRANDING keys. Keys absent upstream are skipped.
 BRANDING_KEYS = {
@@ -25,9 +25,9 @@ BRANDING_KEYS = {
     "PRODUCT_SHORTNAME": PRODUCT,
     "PRODUCT_INSTALLER_FULLNAME": f"{PRODUCT_FULL} Installer",
     "PRODUCT_INSTALLER_SHORTNAME": f"{PRODUCT} Installer",
-    "COPYRIGHT": "Copyright @LASTCHANGE_YEAR@ The Eventide Browser Authors and "
-                 "The Chromium Authors. All rights reserved.",
-    "MAC_BUNDLE_ID": "org.eventidebrowser.Eventide",
+    "COPYRIGHT": "Copyright @LASTCHANGE_YEAR@ Sololabs and The Chromium "
+                 "Authors. All rights reserved.",
+    "MAC_BUNDLE_ID": "com.sololabs.Eventide",
 }
 
 # Grit files whose messages name the product. Only these are rewritten:
@@ -73,22 +73,30 @@ def _rewrite_strings(path: Path) -> int:
     return count
 
 
-def _render_icons(repo: Path, src: Path) -> int:
-    svg = repo / "branding" / "logo" / "eventide.svg"
+def render_svg(svg: Path, out: Path, size: int) -> None:
+    """Render an SVG to a square PNG with rsvg-convert or ImageMagick."""
     rsvg, magick = shutil.which("rsvg-convert"), shutil.which("magick")
-    if not (rsvg or magick):
+    if rsvg:
+        cmd = [rsvg, "-w", str(size), "-h", str(size), "-o", str(out), str(svg)]
+    elif magick:
+        cmd = [magick, "-background", "none", "-density", "384", str(svg),
+               "-resize", f"{size}x{size}", "-strip", f"PNG32:{out}"]
+    else:
         raise SystemExit("rsvg-convert or ImageMagick is required for branding.")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(cmd, check=True)
+
+
+def logo_svg(repo: Path) -> Path:
+    return repo / "branding" / "logo" / "eventide.svg"
+
+
+def _render_icons(repo: Path, src: Path) -> int:
     size_re = re.compile(r"product_logo_(\d+)\.png$")
     targets = [p for p in (src / "chrome" / "app" / "theme").rglob("product_logo_*.png")
                if "chromium" in p.parts and size_re.search(p.name)]
     for t in targets:
-        size = size_re.search(t.name).group(1)
-        if rsvg:
-            cmd = [rsvg, "-w", size, "-h", size, "-o", str(t), str(svg)]
-        else:
-            cmd = [magick, "-background", "none", "-density", "384", str(svg),
-                   "-resize", f"{size}x{size}", "-strip", f"PNG32:{t}"]
-        subprocess.run(cmd, check=True)
+        render_svg(logo_svg(repo), t, int(size_re.search(t.name).group(1)))
     return len(targets)
 
 
@@ -107,3 +115,13 @@ def apply(repo: Path, src: Path, version: str) -> None:
             print(f"  {rel}: not found upstream, skipped")
 
     print(f"  rendered {_render_icons(repo, src)} icons from eventide.svg")
+
+
+if __name__ == "__main__":
+    # Used by the installer build: branding.py render <out.png> <size>
+    import sys
+    if len(sys.argv) == 4 and sys.argv[1] == "render":
+        render_svg(logo_svg(Path(__file__).resolve().parent.parent),
+                   Path(sys.argv[2]), int(sys.argv[3]))
+    else:
+        raise SystemExit("usage: branding.py render <out.png> <size>")

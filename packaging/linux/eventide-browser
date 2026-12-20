@@ -1,0 +1,18 @@
+#!/bin/sh
+# Eventide Browser launcher. Installed next to the `eventide` binary and
+# linked into PATH as `eventide-browser` by the installer.
+HERE="$(dirname "$(readlink -f "$0")")"
+
+export CHROME_WRAPPER="$(readlink -f "$0")"
+# Lets Chromium find its desktop entry (default-browser checks, taskbar).
+export CHROME_DESKTOP="com.sololabs.Eventide.desktop"
+
+# Optional user flags, one per line; lines starting with # are ignored.
+FLAGS_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/eventide-flags.conf"
+EXTRA_FLAGS=""
+if [ -r "$FLAGS_FILE" ]; then
+  EXTRA_FLAGS="$(grep -v '^[[:space:]]*#' "$FLAGS_FILE" | tr '\n' ' ')"
+fi
+
+# shellcheck disable=SC2086  # flags are intentionally word-split
+exec "$HERE/eventide" $EXTRA_FLAGS "$@"

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.sololabs.Eventide</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>BSD-3-Clause</project_license>
+  <name>Eventide Browser</name>
+  <summary>Fast, minimal web browser. Chromium inside.</summary>
+  <developer id="com.sololabs">
+    <name>Sololabs</name>
+  </developer>
+  <description>
+    <p>
+      Eventide is a lightweight, fast desktop web browser built on Chromium.
+      It keeps the interface quiet so the web gets the room, with vertical
+      tabs, a minimal toolbar and a calm, dark design.
+    </p>
+    <ul>
+      <li>Performance first: no unnecessary background services</li>
+      <li>Privacy without breaking websites</li>
+      <li>Full Chromium extension support</li>
+      <li>No mandatory accounts or AI subscriptions</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">com.sololabs.Eventide.desktop</launchable>
+  <provides>
+    <binary>eventide-browser</binary>
+  </provides>
+  <categories>
+    <category>Network</category>
+    <category>WebBrowser</category>
+  </categories>
+  <keywords>
+    <keyword>web</keyword>
+    <keyword>browser</keyword>
+    <keyword>internet</keyword>
+  </keywords>
+  <branding>
+    <color type="primary" scheme_preference="light">#3D6AFE</color>
+    <color type="primary" scheme_preference="dark">#1F208B</color>
+  </branding>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" type="development">
+      <description>
+        <p>Dusk: the first Eventide build, with branding and the new installer.</p>
+      </description>
+    </release>
+  </releases>
+</component>

@@ -40,7 +40,18 @@ $EVENTIDE_WORKDIR            default: ~/eventide-build
 ./eventide run               # launch out/Release/chrome
 ```
 
-`./eventide all` runs every step. Pass `-j N` to `build` to cap parallel jobs
+Then package it:
+
+```sh
+./eventide package        # -> $EVENTIDE_WORKDIR/dist/eventide-browser-<ver>-linux-x64.tar.xz
+./eventide installer --screenshots /tmp/shots   # installer only + page renders
+```
+
+The archive contains `eventide-installer` (graphical; `--unattended` for
+scripts) and the payload. Building the installer needs `meson`, `ninja`,
+`g++` and `gtk3-devel`.
+
+`./eventide all` runs every build step. Pass `-j N` to `build` to cap parallel jobs
 if the machine runs out of memory (each compile job can use 1–2 GB).
 
 Profiles live in `config/args/`: `release` (default) and `debug`

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/com/sololabs/eventide/installer">
+    <file>style.css</file>
+    <file>eventide-logo.png</file>
+  </gresource>
+</gresources>

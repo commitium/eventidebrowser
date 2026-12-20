@@ -387,6 +387,36 @@ def cmd_run(args: argparse.Namespace) -> None:
     os.execv(cmd[0], cmd)
 
 
+def _tools():
+    sys.path.insert(0, str(REPO / "tools"))
+    import package  # noqa: E402  (local module)
+    return package
+
+
+def cmd_installer(args: argparse.Namespace) -> None:
+    package = _tools()
+    binary = package.build_installer(REPO, WORKDIR / "installer-build")
+    info(f"Installer built: {binary}")
+    if args.screenshots:
+        shots = Path(args.screenshots)
+        shots.mkdir(parents=True, exist_ok=True)
+        for page in ["setup", "system", "progress", "done", "error"]:
+            run([str(binary), f"--screenshot={shots / (page + '.png')}",
+                 f"--page={page}"])
+        info(f"Screenshots in {shots}")
+
+
+def cmd_package(args: argparse.Namespace) -> None:
+    package = _tools()
+    out = Path(args.from_dir) if args.from_dir else out_dir(args.profile)
+    if not (out / "chrome").exists():
+        die(f"No build in {out}. Run `./eventide build` first.")
+    result = package.package(REPO, out, WORKDIR / "dist",
+                             WORKDIR / "installer-build", eventide_version(),
+                             archive=not args.no_archive)
+    info(f"Package ready: {result}")
+
+
 def cmd_all(args: argparse.Namespace) -> None:
     if not DEPOT_TOOLS.exists():
         cmd_bootstrap(args)
@@ -434,6 +464,19 @@ def main() -> None:
         if fn is cmd_build:
             s.add_argument("targets", nargs="*")
         s.set_defaults(fn=fn)
+
+    i = sub.add_parser("installer", help="build the graphical installer")
+    i.add_argument("--screenshots", metavar="DIR",
+                   help="also render every installer page to PNGs in DIR")
+    i.set_defaults(fn=cmd_installer)
+
+    k = sub.add_parser("package", help="build installer + payload + .tar.xz")
+    k.add_argument("--profile", default="release")
+    k.add_argument("--from", dest="from_dir", metavar="DIR",
+                   help="package this build directory instead of out/<Profile>")
+    k.add_argument("--no-archive", action="store_true",
+                   help="stop after assembling the dist directory")
+    k.set_defaults(fn=cmd_package)
 
     r = sub.add_parser("run", help="launch the built browser")
     r.add_argument("--profile", default="release")

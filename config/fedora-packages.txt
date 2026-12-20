@@ -1,3 +1,4 @@
 git python3 curl xz bzip2 tar gperf pkgconf-pkg-config
 nss nspr gtk3 libXScrnSaver alsa-lib cups-libs libxkbcommon-x11 mesa-libgbm
 python3-psutil
+meson ninja-build gcc-c++ gtk3-devel librsvg2-tools

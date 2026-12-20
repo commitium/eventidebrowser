@@ -14,11 +14,20 @@ Read this first in every session. Keep it current: update **Progress** and
 - A Chromium fork: Blink, V8, C++, native Chromium Views.
   **Never** Electron, CEF, QtWebEngine or any other framework without the
   owner's explicit approval.
-- Visual identity: planetary logo (`branding/logo/eventide.svg`), dark plum and
-  charcoal UI, muted pink accents, vertical tabs by default, minimal toolbar,
-  custom new tab page. Tagline: **"Chromium inside."**
-- Palette (working values): charcoal `#1E1C21`, plum `#3B1F3A` / `#4A2347`,
-  muted pink `#D99AB6`, highlight `#F2C9DA`.
+- **Publisher / company line:** Sololabs (BRANDING `COMPANY_*`, copyright,
+  package vendor, AppStream developer). App ID: `com.sololabs.Eventide`.
+- Visual identity: the owner's logo (`branding/logo/eventide.svg`): a navy
+  to black disc split into three segments by white gaps, around a white ring
+  and a blue core. The SVG is a vector reconstruction of
+  `branding/logo/eventide-reference.png` (the owner's original; within 1 px).
+  Vertical tabs by default, minimal toolbar, custom new tab page. Tagline:
+  **"Chromium inside."**
+- Logo colours: night `#1F208B` to `#000000`, core `#3D6AFE` to `#254099`,
+  white `#FFFFFF`.
+- UI palette from the original spec: charcoal `#1E1C21`, plum `#3B1F3A` /
+  `#4A2347`, muted pink `#D99AB6`. **Open question:** the new logo is navy and
+  blue, so ask the owner whether the UI palette should follow the logo before
+  building the theme.
 - Philosophy: performance first; minimal UI; native integration; privacy
   without breaking sites; no unnecessary background services; no mandatory
   accounts or AI subscriptions.
@@ -51,6 +60,9 @@ config/fedora-packages.txt
 patches/series        ordered patch list; patches/<area>/<name>.patch
 branding/logo/        eventide.svg: source of all icons
 tools/branding.py     generated branding overlay (BRANDING, strings, icons)
+tools/package.py      Linux dist: payload staging, installer build, .tar.xz
+installer/linux/      graphical installer (GTK 3, C++, meson)
+packaging/linux/      desktop entry template, AppStream metainfo, launcher
 docs/                 BUILDING.md, PATCHES.md
 ```
 
@@ -98,19 +110,40 @@ in this repo: `depot_tools/`, `chromium/src/` (branch `eventide`, baseline tag
 - **D6 Proprietary codecs on** (H.264/AAC) for website compatibility. Patent
   licensing must be reviewed before distributing binaries publicly.
 - **D7 Versioning.** Eventide has its own version (`EVENTIDE_VERSION`, 0.1.0
-  "Sunrise"). The Chromium version and User-Agent stay upstream for site
+  "Dusk"). The Chromium version and User-Agent stay upstream for site
   compatibility.
 - **D8 Toolchain.** Chromium's bundled clang and Debian sysroot
   (`use_sysroot=true`) give builds that don't depend on Fedora's compilers.
-- **D9 License.** Eventide code and patches are BSD-3-Clause, matching Chromium.
-  The owner may change this.
+- **D9 License.** Eventide code and patches are © Sololabs, BSD-3-Clause,
+  matching Chromium. The owner may change this.
+- **D10 Logo and trademarks.** The logo's three-segment wheel closely follows
+  the Chromium logo's construction. Chromium's name and logo are Google
+  trademarks. Get the logo reviewed (or made more distinct) before any public
+  release.
+- **D11 Our own Linux installer and packaging**, not Chromium's
+  `chrome/installer/linux` targets. `./eventide package` builds
+  `eventide-browser-<ver>-linux-x64.tar.xz`, which contains a graphical
+  installer (`installer/linux`, GTK 3 + C++) and a payload. GTK 3 adds no
+  dependency, because Chromium needs it at runtime anyway. The installer's
+  look follows the owner's design (two panes, numbered steps, scope cards).
+  "Just me" installs to `~/.local/share/sololabs/eventide-browser`;
+  "Everyone" installs to `/opt/sololabs/eventide-browser` via pkexec. The
+  GUI runs itself with `--unattended` as a child (through pkexec for system
+  scope), so the privileged part has no UI. Upgrades replace only directories
+  that carry the `.eventide-install` marker, and `uninstall.sh` is written at
+  install time. The file manifest in `tools/package.py` must be checked
+  against the first real build. An RPM may follow later.
+- **D12 Desktop identity:** app ID, desktop file, icon name, StartupWMClass
+  and (to patch) the Wayland app_id / X11 WM_CLASS are all
+  `com.sololabs.Eventide`. The launcher is `eventide-browser` and the binary
+  `eventide`. The profile folder is `~/.config/eventide-browser`.
 
 ## Environment
 
 Ultramarine Linux 45 (Fedora-based), KDE Plasma, i7-1265U (10C/12T),
 32 GB RAM, 1 TB NVMe (btrfs, zstd). GitHub via `gh`.
 
-## Milestone 0.1.0 "Sunrise": functional, secure, branded executable
+## Milestone 0.1.0 "Dusk": functional, secure, branded executable
 
 - [x] Inspect environment, storage and Chromium requirements
 - [x] Repository, build tool (`./eventide`), patch system, docs, logo
@@ -119,12 +152,15 @@ Ultramarine Linux 45 (Fedora-based), KDE Plasma, i7-1265U (10C/12T),
 - [ ] Verify GN args against `gn args out/Release --list`
 - [ ] Patch `core/user-data-dir`: profile in `~/.config/eventide-browser`
       (`chrome/common/chrome_paths_linux.cc`) so Chromium profiles are untouched
-- [ ] Patch `core/linux-identity`: desktop file name, WM_CLASS
-      (`eventide-browser`), app id
+- [ ] Patch `core/linux-identity`: WM_CLASS / Wayland app_id
+      `com.sololabs.Eventide` (matches the desktop entry, see D12)
 - [ ] Patch `core/no-api-keys-infobar`: suppress the "Google API keys are
       missing" infobar
 - [ ] Verify branding: window title, About page, icons ("Chromium inside" on About)
 - [ ] First release build; launch; check `chrome://sandbox`, `chrome://version`
+- [x] Graphical installer + `./eventide package` (tested on a mock build)
+- [ ] Verify the package manifest against the first real build; test the
+      installer on the host (both scopes, pkexec, desktop shortcut)
 - [ ] Record build time, binary size, memory with 1 and 10 tabs (method below)
 
 Next milestones: theme and colours → vertical tabs default → new tab page →
@@ -140,3 +176,10 @@ exclusive features.
 - 2026-12-20: Renamed all branding from Solos to Eventide (product name, CLI
   `./eventide`, `EVENTIDE_*` variables, `Eventide-Patch` trailer, profile
   folder `eventide-browser`, logo file) before any checkout or push existed.
+- 2026-12-20: New logo from the owner (`Frame 3.png`), traced to
+  `eventide.svg` (geometry fitted from pixels; render differs only by
+  anti-aliasing). Company line is Sololabs. Milestone renamed to "Dusk".
+  Built the graphical installer to match the owner's Solos installer design,
+  in the logo's colours; packaging tested end to end on a mock build
+  (install, upgrade, system root, uninstall). Folder renamed to
+  `Eventide Browser`. Pushed to github.com/commitium/eventidebrowser.

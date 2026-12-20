@@ -1,0 +1,198 @@
+/* Eventide installer. Colours come from the logo:
+   night #1F208B, core #3D6AFE, plus neutral charcoals.
+   Letter-spacing is set in code (Label() in main.cc), not here: GTK 3
+   leaves it out of label measurement, so tracked labels would wrap. */
+
+* {
+  background-image: none;
+  box-shadow: none;
+  text-shadow: none;
+  outline-color: alpha(#7E9BFF, 0.6);
+  -gtk-outline-radius: 3px;
+}
+
+window.eventide,
+window.eventide .page {
+  background-color: #141418;
+  color: #E9E9EE;
+  font-family: "Inter", "Noto Sans", "Adwaita Sans", "Cantarell", sans-serif;
+  font-size: 13px;
+}
+
+/* Sidebar */
+.sidebar {
+  background-color: #0D0D11;
+  border-right: 1px solid #24242B;
+}
+.wordmark {
+  color: #FFFFFF;
+  font-size: 44px;
+  font-weight: 800;
+}
+.divider {
+  background-color: #2A2A32;
+  min-height: 1px;
+}
+.side-title {
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+}
+.side-meta {
+  color: #8A8A96;
+  font-size: 11px;
+}
+
+/* Headings */
+.step {
+  color: #7E9BFF;
+  font-size: 10px;
+  font-weight: 700;
+}
+.title {
+  color: #FFFFFF;
+  font-size: 34px;
+  font-weight: 800;
+}
+.subtitle {
+  color: #9A9AA6;
+  font-size: 13px;
+}
+
+/* Scope cards */
+button.option {
+  background-color: #1B1B20;
+  border: 1px solid #2C2C34;
+  border-radius: 3px;
+  padding: 13px 22px;
+  color: #E9E9EE;
+}
+button.option:hover {
+  background-color: #1E1E24;
+  border-color: #3A3A45;
+}
+button.option.selected {
+  background-color: #161B36;
+  border-color: #5B7CFF;
+}
+button.option:disabled {
+  opacity: 0.45;
+}
+.option .num {
+  color: #7A7A88;
+  font-size: 15px;
+}
+.option .name {
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+}
+.option .desc {
+  color: #9A9AA6;
+  font-size: 12px;
+}
+.option .dot {
+  min-width: 14px;
+  min-height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid #80808C;
+  background-color: transparent;
+}
+.option.selected .dot {
+  border-color: #7E9BFF;
+  background-color: #7E9BFF;
+  box-shadow: inset 0 0 0 3px #161B36;
+}
+
+/* Location + shortcuts */
+.section {
+  color: #A6A6B2;
+  font-size: 10px;
+  font-weight: 700;
+}
+.path {
+  color: #E3E3EA;
+  font-size: 12px;
+}
+checkbutton {
+  color: #B8B8C2;
+  font-size: 12px;
+}
+checkbutton check {
+  -gtk-icon-source: none;
+  min-width: 12px;
+  min-height: 12px;
+  margin-right: 8px;
+  border-radius: 2px;
+  border: 1px solid #55555F;
+  background-color: #2A2A31;
+}
+checkbutton check:checked {
+  border-color: #5B7CFF;
+  background-color: #5B7CFF;
+  box-shadow: inset 0 0 0 2px #2A2A31;
+}
+
+/* Footer + buttons */
+.footer-label {
+  color: #8A8A96;
+  font-size: 10px;
+  font-weight: 600;
+}
+button.primary {
+  background-color: #4F74FF;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 3px;
+  min-width: 176px;
+  min-height: 42px;
+  font-weight: 700;
+}
+button.primary:hover { background-color: #6585FF; }
+button.primary:active { background-color: #3F62E6; }
+button.primary:disabled { background-color: #2B3666; color: #8F9AC4; }
+
+button.secondary {
+  background-color: transparent;
+  color: #C9C9D2;
+  border: 1px solid #3A3A45;
+  border-radius: 3px;
+  min-width: 120px;
+  min-height: 40px;
+  font-weight: 600;
+}
+button.secondary:hover { border-color: #5A5A68; color: #FFFFFF; }
+
+button.close {
+  background-color: transparent;
+  color: #D0D0D8;
+  border: 1px solid #3A3A45;
+  border-radius: 3px;
+  min-width: 26px;
+  min-height: 26px;
+  padding: 0;
+}
+button.close:hover { border-color: #5B7CFF; color: #FFFFFF; }
+
+/* Progress */
+progressbar trough {
+  background-color: #26262D;
+  border: none;
+  border-radius: 2px;
+  min-height: 4px;
+}
+progressbar progress {
+  background-color: #5B7CFF;
+  border: none;
+  border-radius: 2px;
+  min-height: 4px;
+}
+.percent {
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+}
+.error-text {
+  color: #FF9A9A;
+  font-size: 12px;
+}
